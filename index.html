@@ -27,8 +27,8 @@
 <div class="controls manager-global" style="margin:0 0 14px;justify-content:space-between"><label for="globalManagerSelect" style="font-weight:700">Viewing manager</label><select id="globalManagerSelect" aria-label="Select manager for entire dashboard"></select><span class="muted" id="updatedAt">Loading latest league data…</span><button id="refreshBtn" type="button" style="background:#1b3150;color:#f2f5fb;border:1px solid #37536b;border-radius:9px;padding:9px 12px;font:inherit;cursor:pointer">Refresh data</button></div>
 <nav class="tabbar" aria-label="Dashboard views"><button class="tabbtn active" data-tab="league" type="button">League analytics</button><button class="tabbtn" data-tab="draft" type="button">Draft Intelligence</button></nav><div id="leagueView" class="tabview">
 <section class="grid" id="kpis"></section>
-<section class="section"><div class="section-head"><div><h2>League performance</h2><p>Weekly average points scored versus points conceded, across completed gameweeks.</p></div></div>
-<div class="two"><div class="card chart-card"><div class="chart-title">Weekly league scoring</div><svg id="weeklyChart" class="chart" viewBox="0 0 700 245" role="img" aria-label="Weekly average score chart"></svg><div class="legend"><span><i class="dot" style="background:var(--green)"></i>Average score</span><span><i class="dot" style="background:var(--gold)"></i>Average points against</span></div></div>
+<section class="section"><div class="section-head"><div><h2>League performance</h2><p>Average points scored by all managers in each completed gameweek.</p></div></div>
+<div class="two"><div class="card chart-card"><div class="chart-title">Weekly league scoring</div><svg id="weeklyChart" class="chart" viewBox="0 0 700 245" role="img" aria-label="Weekly league average score chart"></svg><div class="legend"><span><i class="dot" style="background:var(--green)"></i>League average score</span></div></div>
 <div class="card chart-card"><div class="chart-title">Average points scored by manager</div><div id="scoreBars" class="barlist"></div><div class="note">Higher average score indicates stronger raw scoring; it does not account for fixture difficulty.</div></div></div></section>
 <section class="section"><div class="section-head"><div><h2>Manager leaderboard</h2><p>Click a column heading to sort. Rank metrics use average weekly rank (1 = best).</p></div><div class="controls"><select id="sortSelect" aria-label="Sort leaderboard"><option value="avgRank">Average rank (best first)</option><option value="points">Total points</option><option value="avg">Average score</option><option value="luck">Luck differential</option><option value="againstDelta">Points against vs expected</option><option value="sd">Score volatility</option></select></div></div>
 <div class="table-wrap"><table class="table"><thead><tr><th>Manager / team</th><th>Pts</th><th>Avg score</th><th>Avg against</th><th>Expected against</th><th>Against Δ</th><th>Avg rank for</th><th>Avg rank against</th><th>W-D-L</th><th>Luck Δ</th><th>Volatility</th></tr></thead><tbody id="leaderboard"></tbody></table></div></section>
@@ -77,9 +77,18 @@ function bars(el, data, key, suffix="", invert=false){
 }
 function selectedTeam(){return teams.find(t=>String(t.id)===$("globalManagerSelect")?.value)||teams.find(t=>t.short==="AM")||teams[0]}
 function renderKpis(){
- const t=selectedTeam(), rank=[...teams].sort((a,b)=>b.points-a.points).findIndex(x=>x.id===t.id)+1;
- const cards=[["Selected manager",t.name,t.manager],["Average weekly score",fmt(t.avg),t.points+" total points · "+weeks.length+" completed GWs"],["League position","#"+rank+" of "+teams.length,t.wins+"-"+t.draws+"-"+t.losses+" head-to-head record"],["Luck differential",sign(t.luck)+fmt(t.luck),"Win-equivalents above/below all-play expectation"]];
- $("kpis").innerHTML=cards.map(c=>'<div class="card"><div class="kpi-label">'+c[0]+'</div><div class="kpi" style="font-size:'+(c[1].length>15?18:30)+'px">'+c[1]+'</div><div class="kpi-note">'+c[2]+'</div></div>').join("");
+ const leagueAverage=teams.reduce((sum,t)=>sum+t.points,0)/(teams.reduce((sum,t)=>sum+t.gws,0)||1);
+ const highest=teams.flatMap(t=>t.weekly.map(w=>({...w,team:t}))).sort((a,b)=>b.points-a.points)[0];
+ const allPlay=[...teams].map(t=>({team:t,record:allPlayMetrics(t)})).sort((a,b)=>b.record.pts-a.record.pts||b.record.w-a.record.w);
+ const fortunate=[...teams].sort((a,b)=>b.luck-a.luck)[0];
+ const unfortunate=[...teams].sort((a,b)=>a.luck-b.luck)[0];
+ const cards=[
+  ["League average score",fmt(leagueAverage),"Average points scored per manager per completed gameweek"],
+  ["Highest individual weekly score",highest?highest.points+" pts":"—",highest?highest.team.name+" · GW"+highest.gw:"No completed scores available"],
+  ["Best all-play record",allPlay[0]?allPlay[0].team.name:"—",allPlay[0]?allPlay[0].record.w+"-"+allPlay[0].record.d+"-"+allPlay[0].record.l+" · "+allPlay[0].record.pts+" all-play points":"No all-play data available"],
+  ["Most fortunate / unfortunate",fortunate?fortunate.name:"—",fortunate?("Fortunate: "+sign(fortunate.luck)+fmt(fortunate.luck)+" · Unfortunate: "+unfortunate.name+" ("+sign(unfortunate.luck)+fmt(unfortunate.luck)+")"):"No luck data available"]
+ ];
+ $("kpis").innerHTML=cards.map(c=>'<div class="card"><div class="kpi-label">'+c[0]+'</div><div class="kpi" style="font-size:'+(c[1].length>22?18:30)+'px">'+c[1]+'</div><div class="kpi-note">'+c[2]+'</div></div>').join("");
 }
 function renderTable(){
  let key=$("sortSelect").value;
@@ -149,8 +158,7 @@ function init(){
  bars($("luckBars"),[...teams].sort((a,b)=>a.luck-b.luck),"luck"," wins");
  bars($("againstBars"),[...teams].sort((a,b)=>b.againstDelta-a.againstDelta),"againstDelta"," pts",true);
  const avgByGw=weeks.map(gw=>teams.reduce((s,t)=>s+t.weekly.find(w=>w.gw===gw).points,0)/teams.length);
- const againstByGw=weeks.map(gw=>teams.reduce((s,t)=>s+t.weekly.find(w=>w.gw===gw).against,0)/teams.length);
- svgLine($("weeklyChart"),[{values:avgByGw,color:"#43d9a3"},{values:againstByGw,color:"#f5c96a"}],weeks.map(x=>"GW"+x),20,80);
+ svgLine($("weeklyChart"),[{values:avgByGw,color:"#43d9a3"}],weeks.map(x=>"GW"+x),20,80);
  $("globalManagerSelect").innerHTML=teams.map(t=>`<option value="${t.id}">${t.name} · ${t.short}</option>`).join("");
  $("globalManagerSelect").value=teams.find(t=>t.short==="AM")?.id||teams[0].id;
  $("managerSelect").innerHTML=teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join("");
