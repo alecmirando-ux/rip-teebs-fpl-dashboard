@@ -156,7 +156,7 @@ def main():
             orig.append({'element':p['element'],'name':p['name'],'full_name':p['full_name'],'position':p['position'],'points_while_owned':pts,'season_points':player_points[p['element']]})
         orig.sort(key=lambda x:x['points_while_owned'],reverse=True)
         manager_transfers=[x for x in impact if x['entry']==eid]
-        manager_out.append({'entry_id':eid,'short':m['short'],'name':m['name'],'original_squad':orig,
+        manager_out.append({'entry_id':eid,'team_id':m.get('team_id'),'short':m['short'],'name':m['name'],'original_squad':orig,
             'original_squad_points':sum(x['points_while_owned'] for x in orig),
             'manager_points_by_gw':{str(g):manager_gw_points[eid].get(g,0) for g in available_weeks},
             'transfer_count':len(manager_transfers),'transfers':manager_transfers,
