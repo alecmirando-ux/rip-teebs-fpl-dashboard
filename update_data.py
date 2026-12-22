@@ -80,8 +80,16 @@ for tid,t in teams_by_id.items():
       "highWeeks":sum(v>=60 for v in vals),"lowWeeks":sum(v<35 for v in vals),"weekly":weekly})
 
 # Keep the same ordering as the league entry list for stable selectors.
+last_gw=max(weeks)
+remaining=[]
+for m in raw.get("matches", []):
+    if m.get("finished") is False and m.get("event", 0) > last_gw:
+        a,b=m.get("league_entry_1"),m.get("league_entry_2")
+        if a in teams_by_id and b in teams_by_id:
+            remaining.append({"gw":m["event"],"team1":a,"team2":b})
 result={"league_id":LEAGUE_ID,"league_name":raw.get("league",{}).get("name","FPL Draft League"),
-        "season":"FPL Draft","updated_at":datetime.now(timezone.utc).isoformat(),"gameweeks":weeks,"teams":out}
+        "season":"FPL Draft","updated_at":datetime.now(timezone.utc).isoformat(),"gameweeks":weeks,"teams":out,
+        "remaining_fixtures":remaining}
 with open("data.json","w",encoding="utf-8") as f:
     json.dump(result,f,ensure_ascii=False,separators=(",",":"))
 print(f"Updated {result['league_name']}: {len(out)} teams, completed GWs {weeks[0]}–{weeks[-1]} ({len(weeks)} total).")

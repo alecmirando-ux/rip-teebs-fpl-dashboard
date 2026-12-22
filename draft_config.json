@@ -1,0 +1,274 @@
+{
+  "league_id": 17512,
+  "season": "2026/27",
+  "managers": [
+    {
+      "entry_id": 88815,
+      "short": "SG",
+      "name": "Uptown Crown ⭐",
+      "team_id": 89033,
+      "goalkeeper": "Pickford",
+      "players": [
+        "Pickford",
+        "Tarkowski",
+        "Guehi",
+        "Mukiele",
+        "Maguire",
+        "Anderson",
+        "Dewsbury-Hall",
+        "E. Le Fee",
+        "Schade",
+        "Thiago",
+        "Joao Pedro",
+        "Henderson",
+        "Hill",
+        "Rayan",
+        "Strand Larsen"
+      ]
+    },
+    {
+      "entry_id": 92176,
+      "short": "TS",
+      "name": "Yoro Wissa Harry ⭐",
+      "team_id": 92420,
+      "goalkeeper": "Donnarumma",
+      "players": [
+        "Donnarumma",
+        "Matheus Nunes",
+        "Reece James",
+        "Munoz",
+        "De Cuyper",
+        "Mbeumo",
+        "Foden",
+        "Bruno Guimaraes",
+        "Callum Wilson",
+        "Isak",
+        "Calvert-Lewin",
+        "Roefs",
+        "Wissa",
+        "Thiaw",
+        "Garner"
+      ]
+    },
+    {
+      "entry_id": 93035,
+      "short": "JW",
+      "name": "Here Comes the 🤡⭐️",
+      "team_id": 93283,
+      "goalkeeper": "Lammens",
+      "players": [
+        "Lammens",
+        "Gvardiol",
+        "Ballard",
+        "Mosquera",
+        "Gibbs-White",
+        "Rice",
+        "Ismaila Sarr",
+        "Dango Ouattara",
+        "Maddison",
+        "Haaland",
+        "Brobbey",
+        "Kinsky",
+        "Lacroix",
+        "Truffert",
+        "Osula"
+      ]
+    },
+    {
+      "entry_id": 97300,
+      "short": "JR",
+      "name": "Ridlers Rogues",
+      "team_id": 97569,
+      "goalkeeper": "Raya",
+      "players": [
+        "Raya",
+        "Dalot",
+        "Branthwaite",
+        "Kerkez",
+        "Saka",
+        "Cunha",
+        "Wirtz",
+        "Odegaard",
+        "Buendia",
+        "Solanke",
+        "Richarlison",
+        "Kepa Arrizabalaga",
+        "Hall",
+        "Marmoush",
+        "Saliba"
+      ]
+    },
+    {
+      "entry_id": 151160,
+      "short": "ES",
+      "name": "Ed Dead Redemption",
+      "team_id": 151847,
+      "goalkeeper": "Martinez",
+      "players": [
+        "Martinez",
+        "Pedro Porro",
+        "Ruben Dias",
+        "Murillo",
+        "Ben White",
+        "Bruno Fernandes",
+        "Rogers",
+        "Cherki",
+        "Tzolis",
+        "Watkins",
+        "Havertz",
+        "Kelleher",
+        "Neco Williams",
+        "Kroupi",
+        "Ekitike"
+      ]
+    },
+    {
+      "entry_id": 151932,
+      "short": "AM",
+      "name": "Bosh Utd",
+      "team_id": 152621,
+      "goalkeeper": "Alisson",
+      "players": [
+        "Alisson",
+        "Gabriel",
+        "Van Dijk",
+        "O'Reilly",
+        "Senesi",
+        "Semenyo",
+        "Rashford",
+        "Enzo Fernandez",
+        "Gakpo",
+        "Mateta",
+        "Evanilson",
+        "Verbruggen",
+        "Welbeck",
+        "Stach",
+        "Mitchell"
+      ]
+    },
+    {
+      "entry_id": 160678,
+      "short": "GJ",
+      "name": "Punk Football U21s",
+      "team_id": 161401,
+      "goalkeeper": "Sels",
+      "players": [
+        "Sels",
+        "Calafiori",
+        "Aina",
+        "Colwill",
+        "Palmer",
+        "Szoboszlai",
+        "Doku",
+        "Ndiaye",
+        "Barnes",
+        "Gyokeres",
+        "Igor Jesus",
+        "Trafford",
+        "Van de Ven",
+        "Sesko",
+        "Jurrien Timber"
+      ]
+    }
+  ],
+  "aliases": {
+    "Guehi": [
+      "Marc Guéhi",
+      "Marc Guehi"
+    ],
+    "Munoz": [
+      "Daniel Muñoz",
+      "Daniel Munoz"
+    ],
+    "Odegaard": [
+      "Martin Ødegaard",
+      "Martin Odegaard"
+    ],
+    "Buendia": [
+      "Emiliano Buendía",
+      "Emiliano Buendia"
+    ],
+    "Martinez": [
+      "Emiliano Martínez",
+      "Emiliano Martinez"
+    ],
+    "Ruben Dias": [
+      "Rúben Dias",
+      "Ruben Dias"
+    ],
+    "Joao Pedro": [
+      "João Pedro",
+      "Joao Pedro"
+    ],
+    "E. Le Fee": [
+      "Enzo Le Fée",
+      "Enzo Le Fee"
+    ],
+    "Gyokeres": [
+      "Viktor Gyökeres",
+      "Viktor Gyokeres"
+    ],
+    "Sesko": [
+      "Benjamin Šeško",
+      "Benjamin Sesko"
+    ],
+    "Jurrien Timber": [
+      "Jurriën Timber",
+      "Jurrien Timber"
+    ],
+    "Kepa Arrizabalaga": [
+      "Kepa Arrizabalaga"
+    ],
+    "Dango Ouattara": [
+      "Dango Ouattara",
+      "Dango"
+    ],
+    "Ismaila Sarr": [
+      "Ismaïla Sarr",
+      "Ismaila Sarr"
+    ],
+    "Bruno Fernandes": [
+      "Bruno Fernandes"
+    ],
+    "Matheus Nunes": [
+      "Matheus Nunes"
+    ],
+    "Callum Wilson": [
+      "Callum Wilson"
+    ],
+    "Neco Williams": [
+      "Neco Williams"
+    ],
+    "Kroupi": [
+      "Eli Junior Kroupi",
+      "Junior Kroupi",
+      "Kroupi"
+    ],
+    "Ben White": [
+      "Ben White"
+    ],
+    "Enzo Fernandez": [
+      "Enzo Fernández",
+      "Enzo Fernandez"
+    ],
+    "Van Dijk": [
+      "Virgil van Dijk",
+      "Virgil van Dijk"
+    ],
+    "O'Reilly": [
+      "Nico O'Reilly",
+      "Nico O’Reilly"
+    ],
+    "Pedro Porro": [
+      "Pedro Porro"
+    ],
+    "Strand Larsen": [
+      "Jørgen Strand Larsen",
+      "Jorgen Strand Larsen"
+    ],
+    "Bruno Guimaraes": [
+      "Bruno Guimarães",
+      "Bruno Guimaraes"
+    ]
+  }
+}

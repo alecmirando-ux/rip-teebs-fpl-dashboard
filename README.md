@@ -26,3 +26,24 @@ The workflow runs every six hours and can also be started manually from **Action
 ## Important
 
 GitHub Pages sites are publicly accessible. The repository and dashboard contain league/team/manager display information, so only publish if the group is comfortable with that. No FPL login credentials or private account tokens are used.
+
+## Added league analytics
+
+The dashboard now includes five additional views:
+
+1. **All-play table** — each manager's weekly score is compared with all seven opponents (3 points for a win, 1 for a draw), removing the effect of the scheduled opponent.
+2. **Form and momentum** — latest 3/5/8-gameweek scoring averages, recent H2H form, and five-GW scoring momentum versus the preceding five GWs.
+3. **Weekly luck / robbery tracker** — each GW's actual H2H result (win=1, draw=0.5, loss=0) minus all-play expected win-equivalents.
+4. **Head-to-head matrix** — cumulative W-D-L for every manager pairing.
+5. **Title race projection** — current H2H points plus expected points from remaining scheduled fixtures, using historical scoring averages and volatility to estimate match outcomes. This is a simple projection, not an official probability forecast.
+
+The updater now includes remaining scheduled fixtures in `data.json` so the title-race projection refreshes alongside results.
+
+
+## Draft Intelligence
+
+The separate **Draft Intelligence** tab uses the seven manager-provided post-draft squad screenshots as the Gameweek 1 starting squads. `draft_config.json` stores those squad names and manager mappings. `update_draft_intelligence.py` resolves names to player IDs from the public Draft bootstrap endpoint, retrieves player Gameweek points from the public FPL event-live endpoint, retrieves league-wide Draft transactions and current element ownership, and builds `draft_intelligence.json`.
+
+The tab reports original-squad points earned while each player was held, provisional transaction comparisons, and points scored by players while unowned. It does not infer draft round/pick order because the screenshots do not contain the draft board or pick sequence. Transaction result codes are not formally documented in this project: only raw code `a` is replayed provisionally, and the result is compared with current public ownership. If the ownership reconciliation reports mismatches, treat transfer rankings as provisional. Trades are not yet included in the replay.
+
+The workflow now runs both the original league refresh and the Draft Intelligence build before deployment. No login cookies or private account credentials are used.
