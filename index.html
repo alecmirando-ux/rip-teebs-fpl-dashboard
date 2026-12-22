@@ -25,7 +25,7 @@
 <body><main class="wrap">
 <header class="top"><div><div class="eyebrow">FPL Draft · League intelligence</div><div class="title">RIP TEEBS <span style="color:var(--green)">/ SSN VII</span></div><div class="sub">A data-led look at performance, fixtures, consistency and the luck of the draw.</div></div><div class="tag" id="seasonTag">FPL DRAFT · LIVE DATA</div></header>
 <div class="controls manager-global" style="margin:0 0 14px;justify-content:space-between"><label for="globalManagerSelect" style="font-weight:700">Viewing manager</label><select id="globalManagerSelect" aria-label="Select manager for entire dashboard"></select><span class="muted" id="updatedAt">Loading latest league data…</span><button id="refreshBtn" type="button" style="background:#1b3150;color:#f2f5fb;border:1px solid #37536b;border-radius:9px;padding:9px 12px;font:inherit;cursor:pointer">Refresh data</button></div>
-<nav class="tabbar" aria-label="Dashboard views"><button class="tabbtn active" data-tab="league" type="button">League analytics</button><button class="tabbtn" data-tab="draft" type="button">Draft Intelligence</button></nav><div id="leagueView" class="tabview">
+<nav class="tabbar" aria-label="Dashboard views"><button class="tabbtn active" data-tab="league" type="button">League analytics</button><button class="tabbtn" data-tab="draft" type="button">Transfer Impact</button></nav><div id="leagueView" class="tabview">
 <section class="grid" id="kpis"></section>
 <section class="section"><div class="section-head"><div><h2>League performance</h2><p>Average points scored by all managers in each completed gameweek.</p></div></div>
 <div class="two"><div class="card chart-card"><div class="chart-title">Weekly league scoring</div><svg id="weeklyChart" class="chart" viewBox="0 0 700 245" role="img" aria-label="Weekly league average score chart"></svg><div class="legend"><span><i class="dot" style="background:var(--green)"></i>League average score</span></div></div>
@@ -45,13 +45,10 @@
 <section class="section"><div class="section-head"><div><h2>Season notes</h2><p>Automatically generated observations from the completed fixture data.</p></div></div><div class="insights" id="insights"></div></section>
 <div class="footer">Source: official FPL Draft league details API · League ID 17512 · Completed fixtures only. Incomplete gameweeks are excluded. Metrics are recalculated from completed fixtures.</div></div>
 <div id="draftView" class="tabview" hidden>
- <section class="section"><div class="section-head"><div><h2>Draft Intelligence</h2><p>Original post-draft squads, waiver activity and player points earned through ownership.</p></div><span class="pill" id="draftThrough">Loading draft data…</span></div><div id="draftStatus" class="draft-status">Loading Draft Intelligence data…</div></section>
+ <section class="section"><div class="section-head"><div><h2>Transfer Impact</h2><p>How incoming players have performed compared with the players they replaced, from the transfer Gameweek onwards.</p></div><span class="pill" id="draftThrough">Loading transfer data…</span></div><div id="draftStatus" class="draft-status">Loading transfer data…</div></section>
  <section class="section"><div class="draft-kpis" id="draftKpis"></div></section>
- <section class="section"><div class="section-head"><div><h2>Original draft squad performance</h2><p>Points scored by each manager's original 15 players while owned by that manager. No draft-round ranking is inferred from the screenshots.</p></div></div><div class="card"><div class="table-wrap"><table class="draft-table"><thead><tr><th>Manager</th><th class="num">Original squad points</th><th class="num">Original picks tracked</th><th class="num">Transfers</th><th class="num">Transfer net*</th></tr></thead><tbody id="draftManagerTable"></tbody></table></div></div></section>
- <section class="section draft-grid"><div class="card"><div class="chart-title">Best original picks — points while owned</div><div class="table-wrap"><table class="draft-table"><thead><tr><th>Player</th><th>Manager</th><th class="num">Points</th></tr></thead><tbody id="draftBestPicks"></tbody></table></div></div><div class="card"><div class="chart-title">Top missed opportunities</div><p class="muted">Points scored while no manager in the league owned the player.</p><div class="table-wrap"><table class="draft-table"><thead><tr><th>Player</th><th class="num">Unowned points</th><th class="num">Season points</th></tr></thead><tbody id="draftMissed"></tbody></table></div></div></section>
- <section class="section"><div class="section-head"><div><h2>Transfer impact</h2><p>*Incoming player's points minus outgoing player's points from the effective Gameweek onwards. This is a comparison, not points credited to the manager.</p></div><div class="controls"><select id="draftManagerSelect" class="draft-select" aria-label="Select manager for draft squad"></select></div></div><div class="draft-grid"><div class="card"><div class="chart-title">Best transfers by net points since move</div><div class="table-wrap"><table class="draft-table"><thead><tr><th>Manager</th><th>GW</th><th>Incoming</th><th>Outgoing</th><th class="num">Net</th></tr></thead><tbody id="draftBestTransfers"></tbody></table></div></div><div class="card"><div class="chart-title">Worst transfers by net points since move</div><div class="table-wrap"><table class="draft-table"><thead><tr><th>Manager</th><th>GW</th><th>Incoming</th><th>Outgoing</th><th class="num">Net</th></tr></thead><tbody id="draftWorstTransfers"></tbody></table></div></div></div></section>
- <section class="section"><div class="section-head"><div><h2>Selected manager's original squad</h2><p>Individual original-pick contribution through the latest completed league Gameweek.</p></div></div><div class="card"><div class="table-wrap"><table class="draft-table"><thead><tr><th>Player</th><th>Position type</th><th class="num">Points while owned</th><th class="num">Season points</th></tr></thead><tbody id="draftSquadTable"></tbody></table></div></div></section>
- <section class="section"><div class="card"><div class="chart-title">Methodology and data quality</div><div id="draftMethodology" class="muted" style="font-size:12px;line-height:1.7"></div></div></section>
+ <section class="section"><div class="section-head"><div><h2>Transfer comparison</h2><p>Sorted by net points since the move. Positive values mean the incoming player outscored the outgoing player.</p></div></div><div class="card"><div class="table-wrap"><table class="draft-table"><thead><tr><th>Gameweek</th><th>Incoming player</th><th class="num">Incoming pts</th><th>Outgoing player</th><th class="num">Outgoing pts</th><th class="num">Net difference</th></tr></thead><tbody id="draftTransfersTable"></tbody></table></div><div id="draftEmpty" class="callout" hidden>No qualifying transfer records are available for this manager yet.</div></div></section>
+ <section class="section"><div class="card"><div class="chart-title">How to read this</div><div class="muted" style="font-size:12px;line-height:1.7">This is a counterfactual comparison, not points actually added to or removed from your team's score. It compares each incoming player's points with the outgoing player's points from the effective Gameweek through the latest completed Gameweek. Transfer records are based on the API result code currently used by the data script; that interpretation is provisional. The ownership replay is checked against the public ownership snapshot, and any mismatch is flagged above.</div></div></section>
 </div>
 </main>
 <script>
@@ -190,39 +187,37 @@ function draftTableRows(rows,cols){return rows.map(r=>'<tr>'+cols.map(c=>`<td cl
 function renderDraft(){
  if(!DRAFT)return;
  const managers=DRAFT.managers||[], transfers=DRAFT.transfers||[];
- const totalOrig=managers.reduce((s,m)=>s+(m.original_squad_points||0),0);
- const accepted=DRAFT.result_a_replay_count||0;
- $('draftThrough').textContent=`2026/27 · THROUGH GW${DRAFT.through_gw}`;
- $('draftKpis').innerHTML=[['Original squad points',totalOrig.toLocaleString('en-GB'),'Across seven reconstructed squads'],['Replayed records',accepted,'Transaction rows with raw result code “a”'],['Transaction records',DRAFT.transaction_record_count||0,'Raw league-wide records retrieved'],['Unresolved squad names',(DRAFT.unresolved_screenshot_players||[]).length,'Names not matched to player IDs']].map(x=>`<div class="draft-kpi"><strong>${x[1]}</strong><span>${x[0]} · ${x[2]}</span></div>`).join('');
- const netBy=Object.fromEntries(managers.map(m=>[m.entry_id,m.transfers.reduce((s,t)=>s+(t.net_points_since||0),0)]));
- $('draftManagerTable').innerHTML=draftTableRows([...managers].sort((a,b)=>b.original_squad_points-a.original_squad_points),[
-  {render:m=>`<b>${safeText(m.name)}</b> <span class="muted">${m.short}</span>`},
-  {num:true,render:m=>(m.original_squad_points||0)}, {num:true,render:m=>(m.original_squad||[]).length}, {num:true,render:m=>m.transfer_count||0}, {num:true,render:m=>`<span class="${(netBy[m.entry_id]||0)>=0?'pos':'neg'}">${moneySign(netBy[m.entry_id]||0)}${netBy[m.entry_id]||0}</span>`}
+ const selected=selectedTeam();
+ const manager=managers.find(m=>m.team_id===selected.id)||managers.find(m=>m.short===selected.short)||managers.find(m=>m.name===selected.name);
+ const rows=manager?transfers.filter(t=>Number(t.entry)===Number(manager.entry_id)): [];
+ const sorted=[...rows].sort((a,b)=>(b.net_points_since||0)-(a.net_points_since||0));
+ const positive=rows.filter(t=>(t.net_points_since||0)>0).length;
+ const negative=rows.filter(t=>(t.net_points_since||0)<0).length;
+ const best=sorted[0];
+ $('draftThrough').textContent='THROUGH GW'+(DRAFT.through_gw??'—');
+ $('draftKpis').innerHTML=[
+  ['Transfers tracked',rows.length,'Qualifying recorded moves for '+safeText(selected.name)],
+  ['Positive comparisons',positive,'Incoming player scored more points'],
+  ['Negative comparisons',negative,'Outgoing player scored more points'],
+  ['Best comparison',best?(moneySign(best.net_points_since)+best.net_points_since+' pts'):'—',best?(safeText(best.incoming_name||'Incoming')+' for '+safeText(best.outgoing_name||'no outgoing player')):'No transfer data']
+ ].map(x=>`<div class="draft-kpi"><strong>${x[1]}</strong><span>${x[0]} · ${x[2]}</span></div>`).join('');
+ $('draftTransfersTable').innerHTML=draftTableRows(sorted,[ 
+  {render:t=>`GW${t.event}`},
+  {render:t=>`<b>${safeText(t.incoming_name||'—')}</b>`},
+  {num:true,render:t=>t.incoming_points_since??'—'},
+  {render:t=>safeText(t.outgoing_name||'—')},
+  {num:true,render:t=>t.outgoing_points_since??'—'},
+  {num:true,render:t=>`<span class="${(t.net_points_since||0)>0?'pos':(t.net_points_since||0)<0?'neg':'neutral'}">${moneySign(t.net_points_since||0)}${t.net_points_since??0}</span>`}
  ]);
- const picks=managers.flatMap(m=>(m.original_squad||[]).map(p=>({...p,manager:m.short,manager_name:m.name}))).sort((a,b)=>b.points_while_owned-a.points_while_owned).slice(0,15);
- $('draftBestPicks').innerHTML=draftTableRows(picks,[{render:p=>`<b>${safeText(p.name)}</b>`},{render:p=>`${p.manager} · ${safeText(p.manager_name)}`},{num:true,render:p=>p.points_while_owned}]);
- $('draftMissed').innerHTML=draftTableRows((DRAFT.missed_opportunities||[]).slice(0,15),[{render:p=>`<b>${safeText(p.name)}</b>`},{num:true,render:p=>p.points_while_unowned},{num:true,render:p=>p.season_points}]);
- const selected=selectedTeam(), selectedDraft=managers.find(m=>m.team_id===selected.id)||managers[0];
- const sorted=transfers.filter(t=>t.entry===selectedDraft.entry_id).sort((a,b)=>b.net_points_since-a.net_points_since);
- const transferCols=[{render:t=>managers.find(m=>m.entry_id===t.entry)?.short||'—'},{render:t=>`GW${t.event}`},{render:t=>safeText(t.incoming_name||'—')},{render:t=>safeText(t.outgoing_name||'—')},{num:true,render:t=>`<span class="${t.net_points_since>=0?'pos':'neg'}">${moneySign(t.net_points_since)}${t.net_points_since}</span>`}];
- $('draftBestTransfers').innerHTML=draftTableRows(sorted.slice(0,12),transferCols);
- $('draftWorstTransfers').innerHTML=draftTableRows([...sorted].reverse().slice(0,12),transferCols);
- $('draftManagerSelect').innerHTML=managers.map(m=>`<option value="${m.entry_id}">${safeText(m.name)} (${m.short})</option>`).join('');
- syncDraftManager();
- renderDraftSquad();
+ $('draftEmpty').hidden=rows.length>0;
  const rec=DRAFT.reconciliation||{};
- let status='Ownership replay has not been reconciled against the current league ownership snapshot.';
+ let status='Transfer ownership replay has not been reconciled against the latest public ownership snapshot.';
  let clsx='draft-status';
  if(rec.matched===true){status='Ownership replay matches the latest public ownership snapshot for the checked players.';clsx+=' ok'}
- else if(rec.matched===false){status=`Ownership replay differs from the latest public ownership snapshot (${(rec.mismatches||[]).length} mismatches shown, capped at 100). Treat transfer rankings as provisional.`;clsx+=' bad'}
+ else if(rec.matched===false){status=`Ownership replay differs from the latest public ownership snapshot (${(rec.mismatches||[]).length} mismatches shown, capped at 100). Treat transfer comparisons as provisional.`;clsx+=' bad'}
  $('draftStatus').className=clsx;$('draftStatus').textContent=status;
- $('draftMethodology').innerHTML=`<p><b>Starting point:</b> the seven post-draft screenshots supplied for Gameweek 1. The screenshot roster names are resolved to player IDs using the public Draft bootstrap data.</p><p><b>Points:</b> official FPL event-live player points, summed only for completed league gameweeks shown in the League Analytics tab. Player points are assigned to the manager who held the player in the reconstructed ownership ledger for that Gameweek.</p><p><b>Transactions:</b> rows with raw result code <code>a</code> are used in the provisional ownership replay. The other result codes are not given invented meanings. This is a working interpretation, not a confirmed API definition; the replay is checked against the public current element-ownership endpoint. Discrepancies may arise from trades or incomplete transaction interpretation.</p><p><b>Transfer impact:</b> compares incoming and outgoing players' points from the move's effective Gameweek through the latest completed Gameweek. It is a counterfactual comparison, not a direct points gain or loss in the league table.</p><p><b>Draft order:</b> the screenshots show the 15-player squads but not pick order or draft rounds, so no round/pick ranking is displayed.</p><p><b>Data checks:</b> ${DRAFT.transaction_record_count} transaction records; ${accepted} rows replayed; ${DRAFT.unresolved_screenshot_players?.length||0} unresolved screenshot names. Latest ownership reconciliation: ${rec.matched===true?'matched':rec.matched===false?'mismatch':'unavailable'}.</p>`;
 }
-function syncDraftManager(){if(!DRAFT)return;const m=(DRAFT.managers||[]).find(x=>x.team_id===selectedTeam().id);if(m){$("draftManagerSelect").value=String(m.entry_id);renderDraftSquad();}}
-function renderDraftSquad(){
- if(!DRAFT)return;const id=Number($('draftManagerSelect').value),m=(DRAFT.managers||[]).find(x=>x.entry_id===id);if(!m)return;
- $('draftSquadTable').innerHTML=draftTableRows(m.original_squad||[],[{render:p=>`<b>${safeText(p.name)}</b>`},{render:p=>({1:'GK',2:'DEF',3:'MID',4:'FWD'}[p.position]||'—')},{num:true,render:p=>p.points_while_owned},{num:true,render:p=>p.season_points}]);
-}
+function syncDraftManager(){if(DRAFT)renderDraft();}
 async function loadDraftData(){
  try{const r=await fetch('draft_intelligence.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(`draft_intelligence.json unavailable (${r.status}). Run the GitHub Actions refresh after uploading the updated package.`);DRAFT=await r.json();renderDraft();}
  catch(e){$('draftStatus').textContent=e.message;$('draftStatus').className='draft-status bad';$('draftThrough').textContent='Data not yet generated';}
@@ -232,6 +227,6 @@ document.querySelectorAll('.tabbtn').forEach(btn=>btn.addEventListener('click',(
  $('leagueView').hidden=btn.dataset.tab!=='league';$('draftView').hidden=btn.dataset.tab!=='draft';
  if(btn.dataset.tab==='draft'&&!DRAFT)loadDraftData();
 }));
-$('draftManagerSelect').addEventListener('change',renderDraftSquad);
+
 
 </script></body></html>
